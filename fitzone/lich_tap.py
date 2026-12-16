@@ -79,17 +79,17 @@ class LichTap:
         đẩy chính bộ đó vào _lich_su một lần, trả về mã hội viên. _lam_lai rỗng thì trả None."""
         # HOAN_THIEN
         if self._lich_su.is_empty():
-                    return None
-                thao_tac = self._lich_su.pop()
-                loai = thao_tac[0]
-                ma_khach = thao_tac[1]
+            return None
+        thao_tac = self._lich_su.pop()
+        loai = thao_tac[0]
+        ma_khach = thao_tac[1]
         
-                if loai == "dat":
-                    self.ds_tap.remove(ma_khach)
-                elif loai == "huy":
-                    vi_tri = thao_tac[2]
-                    self.ds_tap.insert(vi_tri, ma_khach)
+        if loai == "dat":
+            self.ds_tap.remove(ma_khach)
+        elif loai == "huy":
+            vi_tri = thao_tac[2]
+            self.ds_tap.insert(vi_tri, ma_khach)
         
-                self.lam_lai.push(thao_tac)
-                return ma_khach
+            self.lam_lai.push(thao_tac)
+            return ma_khach
         pass
